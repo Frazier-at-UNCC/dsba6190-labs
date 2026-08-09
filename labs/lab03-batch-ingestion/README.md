@@ -39,7 +39,7 @@ ROLE_ARN="arn:aws:iam::$(aws sts get-caller-identity --query Account --output te
 ```bash
 zip -j function.zip src/handler.py
 aws lambda create-function --function-name "$FN" --runtime python3.12 \
-  --role "$ROLE_ARN" --handler handler.handler --timeout 60 \
+  --role "$ROLE_ARN" --handler handler.handler --timeout 300 \
   --zip-file fileb://function.zip
 aws lambda wait function-active-v2 --function-name "$FN"
 ```
@@ -47,8 +47,9 @@ aws lambda wait function-active-v2 --function-name "$FN"
 **3. Invoke it** to run the ingestion:
 ```bash
 aws lambda invoke --function-name "$FN" --cli-binary-format raw-in-base64-out \
+  --cli-read-timeout 300 \
   --payload "{\"bucket\":\"$BUCKET\"}" out.json
-cat out.json          # {"ingested_rows": 12}
+cat out.json          # {"ingested_rows": ...}
 aws s3 ls "s3://$BUCKET/raw/ingested/"
 ```
 

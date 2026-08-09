@@ -119,11 +119,39 @@ cd labs/lab01-setup-s3
 Exit code `0` = all acceptance checks pass. `PROBE` lines are informational.
 
 The labs are **cumulative** — Lab 2 queries what Lab 1 landed, Lab 8 models what
-Lab 2 converted. Run them in order. To start the semester over:
+Lab 2 converted. Run them in order.
+
+## Your work persists — and the commands that throw it away
+
+Everything you build lives in a named Docker volume (`dsba6190-ministack-data`),
+not inside the container, so it survives stopping the emulator, restarting
+Docker, and rebooting.
 
 ```bash
-./labs/_harness/ministack.sh reset
+./labs/_harness/ministack.sh down      # stop; your work is kept
+./labs/_harness/ministack.sh up        # bring it back, exactly as you left it
 ```
+
+Two commands **do** throw it away, and neither is reversible:
+
+| Command | Effect |
+|---|---|
+| `ministack.sh reset` | Wipes every service back to empty. Keeps the container. |
+| `ministack.sh destroy` | Removes the container **and** deletes the data volume. Asks you to type `DESTROY`. |
+
+> **Stop it gracefully.** Service state — the Glue catalogue, KMS keys, secrets,
+> streams, alarms — is written to disk when the emulator shuts down, so
+> `ministack.sh down` (or `docker stop`) saves it. A `docker kill`, a force-quit
+> of Docker Desktop, or a machine crash loses whatever changed since it started.
+> S3 objects are written as they arrive and are not affected.
+
+> **One exception: CloudFormation stacks do not persist.** Every other service the
+> labs use survives a restart — the Glue catalogue, KMS keys, secrets, streams,
+> state machines, alarms, and of course S3. CloudFormation is the one that comes
+> back empty. Re-running your Lab 7 deploy restores it in about a second, and
+> since the template is idempotent that is exactly what infrastructure-as-code is
+> for. Do it before running `capstone/check.sh` if you have restarted since Week 7.
+
 
 ## Lab roster & verification status
 
