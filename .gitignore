@@ -1,0 +1,17 @@
+# Generated source extract — produced by labs/_data/generate.py on first run.
+labs/_data/events.csv
+labs/_data/manifest.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Lab working files
+function.zip
+*.faiss
+*_meta.json
+events.csv
+
+# macOS
+.DS_Store

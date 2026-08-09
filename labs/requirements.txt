@@ -1,0 +1,23 @@
+# DSBA 6910 — Python dependencies for the lab suite.
+#   python3 -m venv .venv && source .venv/bin/activate
+#   pip install -r labs/requirements.txt
+
+# Labs 1-9, 12-14 — catalog registration, schema inference, bulk conversion,
+# and the materialize step that stands in for Athena CTAS.
+boto3>=1.34
+pandas>=2.0
+pyarrow>=14.0
+
+# Labs 10-11 — vector store and RAG.
+#
+# Heavier than the rest: sentence-transformers pulls PyTorch (~1 GB installed),
+# and the first run downloads the all-MiniLM-L6-v2 model (~90 MB) and takes
+# about a minute before it prints anything. Install these before Week 10 rather
+# than during class.
+sentence-transformers>=2.2
+faiss-cpu>=1.7
+
+# Lab 11 generation only — swap for your provider's SDK if you are not using
+# Anthropic. Retrieval, which is the part that decides answer quality, needs
+# no key and no network.
+anthropic>=0.40
