@@ -1,0 +1,46 @@
+DSBA 6190 Cloud Data Engineering Lab Series
+Copyright (c) 2026 Frazier A. Smith · https://vfrazier.app
+
+This repository is dual-licensed, because it contains two different kinds of
+work and they deserve different terms.
+
+────────────────────────────────────────────────────────────────────────────
+CODE — MIT License  (see LICENSE-MIT)
+────────────────────────────────────────────────────────────────────────────
+
+  labs/_harness/**          the shared test harness and helpers
+  labs/_data/**             the dataset generator
+  labs/lab*/test.sh         the acceptance tests
+  labs/lab*/check.py        the notebook-lab self-checks
+  labs/lab*/src/**          starter code (Lambda handlers, RAG, vectors)
+  labs/lab*/scripts/**      the Glue Spark job
+  labs/lab*/infer_schema.py the schema-inference step
+  capstone/check.sh         the capstone acceptance check
+
+Use it, fork it, ship it, embed it in your own course infrastructure.
+
+────────────────────────────────────────────────────────────────────────────
+INSTRUCTIONAL CONTENT — CC BY 4.0  (see LICENSE-CC-BY-4.0)
+────────────────────────────────────────────────────────────────────────────
+
+  README.md                 this repository's front matter
+  labs/README.md            the suite overview
+  labs/lab*/README.md       the 14 lab handouts
+  capstone/*.md             the brief, rubric, presentation guide, templates
+  docs/*.pdf                the lab manual and the syllabus
+
+Adapt these for your own institution, including commercially. Keep the
+attribution, and say what you changed.
+
+────────────────────────────────────────────────────────────────────────────
+
+If a file is not listed above, treat it as instructional content (CC BY 4.0).
+
+Attribution for the content:
+
+  "DSBA 6190 Cloud Data Engineering Lab Series" by Frazier A. Smith
+  (https://vfrazier.app), licensed under CC BY 4.0.
+
+Third-party components — Docker, MiniStack, the AWS CLI, Apache Spark, DuckDB,
+FAISS, sentence-transformers and the other tools the labs invoke — remain under
+their own licences. Nothing here relicenses them.
