@@ -71,7 +71,7 @@ Record your decision and reasoning in your capstone notes — the architecture-d
 ```bash
 ./test.sh
 ```
-Expected: `5 passed, 0 failed` (log group + log stream event + alarm + dashboard).
+Expected: `6 passed, 0 failed` (log group + log stream event + alarm + dashboard).
 
 ## Cleanup & cost
 
@@ -83,6 +83,6 @@ aws logs delete-log-group --log-group-name "$LG"
 
 ## Submit
 
-Submit `./test.sh` output (**5 passed**) and the alarm's `StateValue`.
+Submit `./test.sh` output (**6 passed**) and the alarm's `StateValue`.
 
 > **Reflection (graded):** Row count is one data-quality signal. Name two more pipeline metrics you'd alarm on, and for each state the threshold logic (e.g., "> N" vs "< N") and why.

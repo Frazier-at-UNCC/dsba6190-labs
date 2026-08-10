@@ -23,7 +23,7 @@ probe "Glue: list crawlers" aws glue get-crawlers
 echo
 echo "== Lab 9 · Acceptance (crawler cataloged + lifecycle set) =="
 assert_success "Crawler '$CRAWLER' exists"                aws glue get-crawler --name "$CRAWLER"
-assert_eq "Crawler's last run SUCCEEDED" "SUCCEEDED" \
+assert_eq "Crawler API reports a completed run" "SUCCEEDED" \
   "$(aws glue get-crawler --name "$CRAWLER" --query 'Crawler.LastCrawl.Status' --output text 2>/dev/null)"
 assert_success "Crawler-created table 'trips' in catalog" aws glue get-table --database-name "$DB" --name trips
 assert_ge "inferred schema has >= 9 columns" \

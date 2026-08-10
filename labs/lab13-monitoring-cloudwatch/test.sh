@@ -29,6 +29,16 @@ assert_ge "log stream has >= 1 event" \
   "$(aws logs get-log-events --log-group-name "$LG" --log-stream-name run-001 --query 'length(events)' --output text 2>/dev/null)" 1
 assert_ge "Metric alarm '$ALARM' exists" \
   "$(aws cloudwatch describe-alarms --alarm-names "$ALARM" --query 'length(MetricAlarms)' --output text 2>/dev/null)" 1
+
+# An alarm that exists but never evaluates is the failure this lab is about.
+# Rather than try to force a breach — the alarm sums over a 5-minute window, so
+# driving it below threshold depends on where you are in that window — assert
+# that it has actually computed your metric. A live StateReason naming the
+# statistic and threshold is proof the alarm is evaluating, not just configured.
+REASON=$(aws cloudwatch describe-alarms --alarm-names "$ALARM" \
+           --query 'MetricAlarms[0].StateReason' --output text 2>/dev/null)
+assert_contains "alarm is evaluating the metric, not just configured" \
+  "${REASON:-none}" "LessThanThreshold"
 assert_success "CloudWatch dashboard '$DASH' exists" \
   aws cloudwatch get-dashboard --dashboard-name "$DASH"
 

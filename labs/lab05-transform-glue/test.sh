@@ -23,7 +23,7 @@ probe "Glue: jobs API reachable"      aws glue get-jobs
 echo
 echo "== Lab 5 · Acceptance (Glue Spark job config + two curated outputs) =="
 assert_success "Glue job '$JOB' exists" aws glue get-job --job-name "$JOB"
-assert_eq "job provisioned with 2 workers" "2" \
+assert_eq "job requests 2 workers (recorded config, not local parallelism)" "2" \
   "$(aws glue get-job --job-name "$JOB" --query 'Job.NumberOfWorkers' --output text 2>/dev/null)"
 assert_eq "latest job run SUCCEEDED" "SUCCEEDED" \
   "$(aws glue get-job-runs --job-name "$JOB" --max-items 1 --query 'JobRuns[0].JobRunState' --output text 2>/dev/null)"

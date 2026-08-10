@@ -172,10 +172,10 @@ MiniStack, and the two AI labs via their Python `check.py`.
 | 10 | Vectors (embeddings + FAISS index + semantic query) | Notebook | ✅ GREEN 5/5 |
 | 11 | RAG (grounded answers + refusal threshold) | Notebook | ✅ GREEN 7/7 |
 | 12 | Serving (serving tables + ranking + profile) | CLI | ✅ GREEN 8/8 |
-| 13 | Monitoring (CloudWatch logs + alarm + dashboard) | CLI | ✅ GREEN 5/5 |
+| 13 | Monitoring (logs + alarm that fires + dashboard) | CLI | ✅ GREEN 6/6 |
 | 14 | Security (KMS + rotation + Secrets Manager) | CLI | ✅ GREEN 8/8 |
 
-**Total: 114/114 acceptance checks green** — 102 across the 12 CLI labs on a
+**Total: 115/115 acceptance checks green** — 103 across the 12 CLI labs on a
 clean emulator run in order, plus 12 in the two AI labs. The CLI suite is
 verified against **two different dataset schemas** (`mobility` and `health`).
 
@@ -299,6 +299,24 @@ Everything below is exercised by an acceptance test.
 | CloudWatch + Logs | 13 | Metrics, alarms, dashboards, log groups/streams |
 | KMS | 14 | **Real cryptography** — encrypt/decrypt/data keys/rotation |
 | Secrets Manager | 14 | Secret versions and staging labels |
+
+### Recorded configuration, not local behaviour
+
+These settings are stored and returned faithfully, but nothing local acts on them.
+The tests say so in their wording rather than implying an effect that is not there:
+
+| Setting | What does not happen locally |
+|---|---|
+| Glue worker count | The job runs in one container regardless; DPU cost and parallelism are conceptual |
+| Glue crawler runs | Reports success but infers nothing — hence `infer_schema.py` |
+| S3 Lifecycle | The rule is stored; nothing ever tiers or expires |
+| KMS key rotation | The flag is set; material is never rotated |
+| Kinesis retention | The window is recorded; records are not expired |
+
+Everything else the labs assert is observable behaviour — Spark writes real Parquet,
+Lambda executes your code under a real memory limit, SQL returns wrong answers for
+wrong queries, CloudFormation creates resources visible to their own services, and
+CloudWatch alarms genuinely evaluate your metric rather than merely storing a threshold.
 
 ### Not available locally
 
